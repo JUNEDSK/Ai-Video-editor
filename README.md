@@ -127,4 +127,38 @@ ai-video-studio/
 ## 🎯 How to Use (Typical Workflow)
 
 1. **Generate or Paste a Script:** Use the Gemini integration or enter your own script for your Reel or Short.
-2. **Create a Voice-Over (
+2. **Create a Voice-Over (`Voice` Tab):**
+   * Pick a voice (e.g., *Christopher*, *Aria*, *Andrew*, *Ava*, *Neerja*, *Prabhat*).
+   * Preview the demo audio, adjust playback speed if needed, and download or delete generated files straight from disk.
+3. **Add Visuals & Audio:**
+   * Place generated voice-overs and raw clips into `raw_footage/` (or upload via the UI).
+   * Optionally mute original clip audio and mix in separate background music tracks.
+4. **Transcribe & Caption:** Run `faster-whisper` to generate synced auto-captions.
+5. **Render & Export:** Export the final 9:16 vertical MP4 into the `exports/` folder (ready for Instagram Reels or YouTube Shorts).
+6. **Publish:** Upload directly using the configured YouTube or Instagram Graph API integration (use `cloudflared` if Instagram needs a temporary public URL to fetch the video file).
+
+---
+
+## 🩺 Troubleshooting
+
+* **`ffmpeg: command not found`:** Ensure FFmpeg is installed and available in your terminal (`ffmpeg -version`). Restart your terminal/IDE after installing.
+* **Slow Transcription (`faster-whisper`):** The first run downloads the selected Whisper model weights locally. Use `tiny` or `base` for faster CPU processing, or enable CUDA if you have an NVIDIA GPU.
+* **CORS or Connection Errors:** Confirm the FastAPI server is running on port `8000` and that your frontend API base URL matches it.
+* **Disk Space Management:** Old drafts and intermediate MP4s accumulate in `exports/` and `raw_footage/`. Use the built-in delete controls in the UI or clear unused files periodically.
+
+---
+
+## 🤝 Contributing
+
+Contributions, issues, and feature requests are welcome!
+1. Fork the project
+2. Create your feature branch (`git checkout -b feature/amazing-feature`)
+3. Commit your changes (`git commit -m 'Add amazing feature'`)
+4. Push to the branch (`git push origin feature/amazing-feature`)
+5. Open a Pull Request
+
+---
+
+## 📄 License
+
+Distributed under the **MIT License**. See `LICENSE` for more information.
